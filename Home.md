@@ -1,7 +1,8 @@
-Welcome to the dwsed wiki!
+#### Welcome to the dwsed wiki!
 
+Just some ideas here for an app or tool to make it easy to see effects of styles on webform submission emails.
 
-Just some ideas here ...
+Something better than: fill out form, submit, get email, make changes, rinse, repeat
 
 - goal: live preview webform submission email output
 - interactive? use with gulp? npm?
@@ -14,7 +15,11 @@ Just some ideas here ...
 - assumes exiting webform node and submission 
 - simple data entry form for sample data to simulate form (also, just use form). for rabid data enry. 
 - support loops and conditionals in output
-- make it easy to see effects of styles (via classes) 
+- would be cool if this could help with email tips/limits/styles, etc
+- is this a module? drush plugin? web page? service?
+
+
+##### simple example - proof of concept
 
 ```php
 // sln example
@@ -41,5 +46,14 @@ $form['tokens'] = array(
 );
 
 print drupal_render($form);
+```
 
+
+##### how webform module prepares email body:
+
+```php
+theme(
+  array('webform_mail_' . $node->nid, 'webform_mail', 'webform_mail_message'), 
+  array('node' => $node, 'submission' => $submission, 'email' => $email)
+);
 ```
