@@ -4,6 +4,7 @@ Just some ideas here for an app or tool to make it easy to see effects of styles
 
 Something better than: fill out form, submit, get email, make changes, rinse, repeat
 
+##### General thoughts:
 - goal: live preview webform submission email output
 - interactive? use with gulp? npm?
 - takes \[\] tokens in text file to html output (or text for multi-mime)
