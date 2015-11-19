@@ -19,7 +19,7 @@ Something better than: fill out form, submit, get email, make changes, rinse, re
 - is this a module? drush plugin? web page? service?
 
 
-##### simple example - proof of concept
+##### Simple example - proof of concept
 
 ```php
 // sln example
