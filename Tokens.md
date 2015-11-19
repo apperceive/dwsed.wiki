@@ -1,3 +1,6 @@
+This list is from the tokens available in the webform email settings edit for a specific installation of Drupal 7 (sln).
+
+
 - \[ current-date:custom:?\]
 - \[ current-date:long\]
 - \[ current-date:medium\]
