@@ -1,0 +1,47 @@
+Welcome to the dwsed wiki!
+
+
+Just some ideas here ...
+
+- goal: live preview webform submission email output
+- interactive? use with gulp? npm?
+- takes \[\] tokens in text file to html output (or text for multi-mime)
+- has support for standard output types (date, textfield, textarea, markup, fieldset, hidden etc)
+- output sequential rows? lists of name values? tables?
+- handlers for various component 'kinds': values, markup, layout/fieldset/table
+- respect settings: markup show on mail, form, both (but not preview?)
+- do the same for preview, but using html instead
+- assumes exiting webform node and submission 
+- simple data entry form for sample data to simulate form (also, just use form). for rabid data enry. 
+- support loops, conditionals, 
+-
+
+```php
+// sln example
+$nid = 117;   // must be a webform (not a project!!!)
+$node = node_load($nid);
+$sid = 191;
+$submission = webform_get_submission($nid, $sid);
+$m = "template goes here with date of [submission:date:long] and project id is [submission:values:sln_project_id]";
+// convert styles to classes
+$m = webform_replace_tokens($m, $node, $submission, 'test@example.com', true);
+dpm(array($node,$submission));
+drupal_set_message($m);
+```
+
+
+how to show tokens:
+
+- what are other types we want? submission, webform?
+
+```php
+$form['tokens'] = array(
+  '#theme' => 'token_tree',
+  '#token_types' => array('node'),
+  '#global_types' => FALSE,
+  '#click_insert' => FALSE,
+);
+
+print drupal_render($form);
+
+```
