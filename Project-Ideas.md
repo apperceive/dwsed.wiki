@@ -71,6 +71,7 @@ print drupal_render($form);
   else {
     $email['message'] = $email['template'];
   }
+  $email['message'] = webform_replace_tokens($email['message'], $node, $submission, $email, (boolean)$email['html']);
 
 
 ```
