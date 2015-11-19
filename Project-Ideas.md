@@ -54,7 +54,15 @@ print drupal_render($form);
 
 ```php
 theme(
-  array('webform_mail_' . $node->nid, 'webform_mail', 'webform_mail_message'), 
-  array('node' => $node, 'submission' => $submission, 'email' => $email)
+  array(
+    'webform_mail_' . $node->nid, 
+    'webform_mail', 
+    'webform_mail_message'
+  ), 
+  array(
+    'node' => $node,
+    'submission' => $submission,
+    'email' => $email
+  )
 );
 ```
