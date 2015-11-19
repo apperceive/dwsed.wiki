@@ -34,8 +34,9 @@ dpm(array($node,$submission));
 drupal_set_message($m);
 ```
 
+#### Potentially useful snippets ...
 
-##### how to show tokens in Drupal
+##### How to show tokens in Drupal:
 
 ```php
 $form['tokens'] = array(
@@ -48,8 +49,7 @@ $form['tokens'] = array(
 print drupal_render($form);
 ```
 
-
-##### how webform module prepares email body:
+##### How webform module prepares email body:
 
 ```php
 theme(
