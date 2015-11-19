@@ -53,16 +53,25 @@ print drupal_render($form);
 ##### How webform module prepares email body:
 
 ```php
-theme(
-  array(
-    'webform_mail_' . $node->nid, 
-    'webform_mail', 
-    'webform_mail_message'
-  ), 
-  array(
-    'node' => $node,
-    'submission' => $submission,
-    'email' => $email
-  )
-);
+  // Pass through the theme layer if using the default template.
+  if ($email['template'] == 'default') {
+    $email['message'] = theme(
+      array(
+        'webform_mail_' . $node->nid, 
+        'webform_mail', 
+        'webform_mail_message'
+      ), 
+      array(
+        'node' => $node,
+        'submission' => $submission,
+        'email' => $email
+      )
+    );
+  }
+  else {
+    $email['message'] = $email['template'];
+  }
+
+
 ```
+
