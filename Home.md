@@ -13,8 +13,8 @@ Just some ideas here ...
 - do the same for preview, but using html instead
 - assumes exiting webform node and submission 
 - simple data entry form for sample data to simulate form (also, just use form). for rabid data enry. 
-- support loops, conditionals, 
--
+- support loops and conditionals in output
+- make it easy to see effects of styles (via classes) 
 
 ```php
 // sln example
@@ -30,14 +30,12 @@ drupal_set_message($m);
 ```
 
 
-how to show tokens:
-
-- what are other types we want? submission, webform?
+##### how to show tokens in Drupal
 
 ```php
 $form['tokens'] = array(
   '#theme' => 'token_tree',
-  '#token_types' => array('node'),
+  '#token_types' => array('node'), //  what are other types we want? submission, webform?
   '#global_types' => FALSE,
   '#click_insert' => FALSE,
 );
